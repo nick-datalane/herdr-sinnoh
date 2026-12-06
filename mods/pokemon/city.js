@@ -14,7 +14,8 @@ const POSE = { idle: "idle", working: "smash", done: "roar", blocked: "wave" };
 const BUBBLE = { done: "bang", blocked: "question" };
 // music notes over a working Pokémon: [effect, x offset from the feet centre, how far it floats up, period ms]
 const NOTES = [["note1", -22, 8, 1500], ["note2", -4, 10, 1900], ["note3", 14, 7, 1700]];
-// Zs over a sleeping one: slower, drifting up and right as they fade
+// Zs over a sleeping one. Static on purpose: every .loop() repaints the whole Herdr window at the display rate
+// (2 looping Zs measured ~9% CPU idle on Herdr 0.1.20; a dozen agents froze the window). The scene GIFs are cheap.
 const ZS = [["z1", 8, 0, 10, 2600], ["z2", 18, -10, 8, 3200]];   // [effect, dx, dy, rise, period]
 
 const fx = (t, name) => {
@@ -51,8 +52,6 @@ function monster(t, a, mid, x, y) {
       const [, zh] = M.fxSize[name];
       el.child(div().absolute().left(SP.ax + dx).top(m.top - zh - 2 + dy)
         .child(div().id(`z-${a.address}-${k}`).absolute().left(0).top(0)
-          .loop("top", { from: 0, to: -rise, period })
-          .loop("opacity", { from: 1, to: 0.15, period })
           .child(fx(t, name))));
     });
   }
@@ -61,8 +60,6 @@ function monster(t, a, mid, x, y) {
       const [, nh] = M.fxSize[name];
       el.child(div().absolute().left(SP.ax + dx).top(m.top - nh - 6)
         .child(div().id(`note-${a.address}-${k}`).absolute().left(0).top(0)
-          .loop("top", { from: 0, to: -rise, period })
-          .loop("opacity", { from: 1, to: 0.35, period })
           .child(fx(t, name))));
     });
   }

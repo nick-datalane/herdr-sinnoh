@@ -44,7 +44,6 @@ export function placeChip(t, place, size) {
 function statusLight(t, status) {
   if (!status || status === "idle") return null;
   let d = div().size(8).bg(BADGE[status]).border(1).border_color(t.chrome);
-  if (status === "working") d = d.loop("opacity", { from: 0.35, to: 1, period: 1100 });
   return d;
 }
 
